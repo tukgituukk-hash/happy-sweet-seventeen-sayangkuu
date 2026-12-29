@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Sweet Seventeen, Sayang ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-dark: #071326;
+      --bg-mid: #0d2240;
+      --bg-light: #16335b;
+      --card-bg: rgba(16, 36, 68, 0.55);
+      --card-border: rgba(173, 216, 255, 0.18);
+      --text-main: #f4f8ff;
+      --text-soft: #b9cde6;
+      --accent: #a8d8ff;
+      --accent-glow: rgba(168, 216, 255, 0.35);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #173663 0%, #0b1c36 45%, #06101f 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* Animated Stars Background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 80px 120px, #cfe6ff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 160px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 250px 190px, #a8d8ff, rgba(0,0,0,0)),
+        radial-gradient(1.2px 1.2px at 310px 40px, #ffffff, rgba(0,0,0,0));
+      background-size: 350px 250px;
+      opacity: 0.65;
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.85; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.6rem, 8vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      text-shadow: 0 4px 24px rgba(168, 216, 255, 0.25);
+    }
+
+    .hero p.lead {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      max-width: 440px;
+      margin-bottom: 28px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(15, 34, 64, 0.55);
+      backdrop-filter: blur(8px);
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-bottom: 56px;
+    }
+
+    .scroll-hint {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      text-decoration: none;
+      opacity: 0.8;
+      animation: bounce 2.2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
+
+    /* Section Styling */
+    section {
+      margin-top: 72px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-header .eyebrow {
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Glass Card */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Countdown */
+    .countdown-card {
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 22px;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .time-box {
+      padding: 14px 6px;
+      border-radius: 16px;
+      background: rgba(7, 19, 38, 0.45);
+      border: 1px solid rgba(173, 216, 255, 0.12);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: clamp(1.6rem, 6vw, 2.4rem);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .time-box small {
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      color: var(--text-soft);
+      text-transform: uppercase;
+    }
+
+    .countdown-note {
+      font-size: 0.84rem;
+      color: var(--text-soft);
+    }
+
+    /* Letter */
+    .letter-card p {
+      font-size: 0.94rem;
+      color: #e6f0fc;
+      white-space: pre-line;
+      text-align: left;
+      line-height: 1.9;
+    }
+
+    .letter-sign {
+      margin-top: 26px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    /* Memories Grid */
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .memory-card {
+      background: rgba(16, 36, 68, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .memory-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    .photo-slot {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(145deg, rgba(22, 51, 91, 0.85), rgba(9, 24, 46, 0.95));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      color: var(--text-soft);
+      text-align: center;
+      padding: 12px;
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-slot.has-photo img {
+      display: block;
+    }
+
+    .photo-slot.has-photo .placeholder-ui {
+      display: none;
+    }
+
+    .placeholder-ui .heart {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .placeholder-ui span {
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    .memory-meta {
+      padding: 12px 12px 14px;
+      text-align: left;
+    }
+
+    .memory-meta .upload-hint {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-align: center;
+      margin-bottom: 8px;
+      cursor: pointer;
+      opacity: 0.85;
+    }
+
+    .memory-meta .tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .memory-meta .caption {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .photo-input {
+      display: none;
+    }
+
+    /* One More Wish */
+    .wish-section {
+      text-align: center;
+      padding: 46px 26px;
+    }
+
+    .wish-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 6vw, 2.8rem);
+      font-weight: 600;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .wish-section p.wish-body {
+      font-size: 0.94rem;
+      color: var(--text-soft);
+      max-width: 480px;
+      margin: 0 auto 24px;
+      line-height: 1.85;
+    }
+
+    .wish-hearts {
+      font-size: 1.25rem;
+      letter-spacing: 0.35em;
+      color: var(--accent);
+      margin: 18px 0 22px;
+    }
+
+    .wish-section h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 5.5vw, 2.4rem);
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .wish-section p.sub-wish {
+      font-size: 0.88rem;
+      color: var(--text-soft);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      opacity: 0.7;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 16px;
+      }
+      .memories-grid {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="eyebrow">A SPECIAL DAY FOR YOU</div>
+      <h1>Happy Sweet Seventeen,<br>Sayang ♡</h1>
+      <p class="lead">
+        Website kecil ini dibuat khusus buat merayakan hari spesialmu dan menyimpan semua hal manis tentang kita.
+      </p>
+      <div class="date-pill">✧ 30 Desember 2026 ✧</div>
+      <a href="#countdown" class="scroll-hint">Scroll untuk kejutan ↓</a>
+    </header>
+
+    <!-- Single Active Countdown (Di atas catatan) -->
+    <section id="countdown">
+      <div class="section-header">
+        <div class="eyebrow">The Countdown</div>
+        <h2>Menuju hari spesialmu</h2>
+      </div>
+      <div class="card countdown-card">
+        <div class="countdown-label">Your Sweet Seventeen</div>
+        <div class="countdown-grid">
+          <div class="time-box">
+            <span id="cd-days">00</span>
+            <small>Hari</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-hours">00</span>
+            <small>Jam</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-minutes">00</span>
+            <small>Menit</small>
+          </div>
+          <div class="time-box">
+            <span id="cd-seconds">00</span>
+            <small>Detik</small>
+          </div>
+        </div>
+        <p class="countdown-note" id="cd-note">30.12.2026 · Hari yang ditunggu-tunggu</p>
+      </div>
+    </section>
+
+    <!-- A Letter For You -->
+    <section id="letter">
+      <div class="section-header">
+        <div class="eyebrow">A Letter For You</div>
+        <h2>Sedikit catatan untukmu</h2>
+      </div>
+      <div class="card letter-card">
+        <p>sayanggggggg, selamat ulang tahunnnn cintakuuu, duniakuuu, manusia favorit akuuu&lt;&gt; panjang umurr yaaa sayanggg, semoga di usia barumu ini kamu selalu diberikan kesehatan, kebahagiaan, ketenangan, dan banyak banget hal baik yang datang ke hidup kamuuu. aku happy bangettt karena di angka baru usia kamu ini aku masih ada di samping kamu, masih bisa nemenin kamu, masih bisa lihat kamu bertambah dewasa, dan semoga aku bisa terus membersamai kamu di usia-usia berikutnyaaa. aku nggak tahu nanti perjalanan kita akan seperti apa, tapi satu hal yang aku tahu, selama aku masih diberi kesempatan, aku akan selalu berusaha ada buat kamuuu, mendukung kamu, mendengarkan cerita kamu, nemenin kamu di saat senang maupun saat lagi capek dan berat. sayanggg, semoga kamu selalu sehat yaaa, jangan terlalu sering memaksakan diri, jangan lupa makan, istirahat yang cukup, dan selalu jaga diri baik-baik, karena ada seseorang di sini yang sayang banget sama kamu dan selalu pengen lihat kamu baik-baik ajaaa. semoga semua impian dan hal-hal yang sedang kamu usahakan satu per satu bisa tercapai, semoga langkah kamu selalu dimudahkan, rezeki kamu dilancarkan, dan semoga apa pun yang kamu perjuangkan hari ini nantinya membawa kamu ke kehidupan yang kamu impikan. kalau nanti ada hari yang terasa berat, jangan lupa kamu nggak sendirian yaaa, ada aku yang siap dengerin keluh kesah kamu, nemenin kamu, dan mengingatkan kamu kalau kamu sudah sejauh ini dan kamu hebat banget karena berhasil melewati semuanya. aku juga mau berterima kasih karena kamu sudah hadir di hidup aku dan memberikan begitu banyak cerita, tawa, rasa nyaman, dan hal-hal kecil yang mungkin kelihatannya sederhana tapi berarti banget buat akuuu. di hari ulang tahunmu ini aku cuma mau kamu tahu kalau aku benar-benar bersyukur bisa mengenal kamu dan bisa menjadi bagian kecil dari perjalanan hidup kamuuu. semoga bertambahnya usia bukan cuma tentang angka yang berubah, tapi juga tentang semakin banyak bahagia yang kamu rasakan, semakin banyak hal baik yang kamu dapatkan, dan semakin dekat kamu dengan semua impianmu. sekali lagi selamat ulang tahunnnn sayanggg, panjang umur yaaa cintakuuu, sehat selalu, bahagia selalu, dan tetap jadi kamu yang aku kenal dan aku banggakan. aku sayanggg banget sama kamu, dan aku berharap di setiap ulang tahun kamu berikutnya, aku masih menjadi orang yang bisa mengucapkan hal yang sama: "selamat ulang tahun, sayanggg, aku masih di sini dan aku masih memilih kamu."🤍🤍</p>
+        <div class="letter-sign">With all my love ♡</div>
+      </div>
+    </section>
+
+    <!-- Memories Gallery -->
+    <section id="memories">
+      <div class="section-header">
+        <div class="eyebrow">Our Little Memories</div>
+        <h2>Potongan cerita kita ♡</h2>
+        <p>Dua belas kenangan kecil yang punya cerita masing-masing. Klik untuk memilih foto di setiap kotaknya.</p>
+      </div>
+      <div class="memories-grid" id="memories-grid"></div>
+    </section>
+
+    <!-- One More Wish -->
+    <section id="wish">
+      <div class="card wish-section">
+        <h2>One more wish ♡</h2>
+        <p class="wish-body">
+          Semoga umur 17 ini jadi awal dari banyak hal indah yang akan kamu temui.
+          Terus tumbuh, terus bermimpi, dan jangan pernah meragukan kemampuan diri sendiri.
+          Aku doain yang terbaik untuk setiap langkah kamu.
+        </p>
+        <div class="wish-hearts">♡ ♡ ♡</div>
+        <h3>Happy birthday, sayang!</h3>
+        <p class="sub-wish">Today is all about you. Enjoy your day! 🤍</p>
+      </div>
+    </section>
+
+    <footer>
+      Made with love, just for you ♡
+    </footer>
+  </main>
+
+  <script>
+    // Countdown Timer (30 Desember 2026)
+    const targetDate = new Date("2026-12-30T00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minutesEl = document.getElementById("cd-minutes");
+      const secondsEl = document.getElementById("cd-seconds");
+      const noteEl = document.getElementById("cd-note");
+
+      if (distance <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
+        noteEl.textContent = "Hari spesialmu sudah tiba! Selamat ulang tahun, sayang ♡";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      secondsEl.textContent = String(seconds).padStart(2, "0");
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 12 Memories Gallery
+    const captions = [
+      // 12 Memories Gallery
+    const memories = [
+      { file: "IMG-20260819-WA0104.jpg", caption: "first time fotbar" },
+      { file: "IMG-20260821-WA0027.jpg", caption: "lagi ngerjain project mis uci" },
+      { file: "IMG-20260825-WA0022.jpg", caption: "pake tabok" },
+      { file: "IMG-20260908-WA0096.jpg", caption: "hari Jum'at pulang sore berdua" },
+      { file: "IMG-20260913-WA0044.jpg", caption: "ngegame hari rabu" },
+      { file: "IMG-20261127-WA0491.jpg", caption: "ngegame hari senin" },
+      { file: "IMG-20261229-WA0015.jpg", caption: "ini di fm ngerjain project" },
+      { file: "IMG-20261229-WA0016.jpg", caption: "ini di fm rame'" },
+      { file: "IMG-20261229-WA0017.jpg", caption: "ini juga pas tabok" },
+      { file: "IMG-20261229-WA0018.jpg", caption: "itu pas uprak kokurikuler" },
+      { file: "IMG-20261229-WA0021.jpg", caption: "ini jadi bapak" },
+      { file: "IMG-20261229-WA0023.jpg", caption: "ini yang terakhir pas di bandung 🤍" }
+    ];
+
+    const grid = document.getElementById("memories-grid");
+
+    memories.forEach((item, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
+      const card = document.createElement("div");
+      card.className = "memory-card";
+
+      card.innerHTML = `
+        <label class="photo-slot has-photo" for="file-${num}">
+          <img id="img-${num}" src="${item.file}" alt="Foto kenangan ${num}" />
+          <div class="placeholder-ui">
+            <div class="heart">♡</div>
+            <span>Foto kenangan ${num}</span>
+          </div>
+        </label>
+        <div class="memory-body">
+          <div class="memory-num">MEMORY ${num}</div>
+          <div class="memory-caption">${item.caption}</div>
+        </div>
+      `;
+      
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
