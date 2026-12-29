@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+1<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
@@ -527,45 +527,64 @@
 
     // 12 Memories Gallery
     const captions = [
-      // 12 Memories Gallery
-    const memories = [
-      { file: "IMG-20260819-WA0104.jpg", caption: "first time fotbar" },
-      { file: "IMG-20260821-WA0027.jpg", caption: "lagi ngerjain project mis uci" },
-      { file: "IMG-20260825-WA0022.jpg", caption: "pake tabok" },
-      { file: "IMG-20260908-WA0096.jpg", caption: "hari Jum'at pulang sore berdua" },
-      { file: "IMG-20260913-WA0044.jpg", caption: "ngegame hari rabu" },
-      { file: "IMG-20261127-WA0491.jpg", caption: "ngegame hari senin" },
-      { file: "IMG-20261229-WA0015.jpg", caption: "ini di fm ngerjain project" },
-      { file: "IMG-20261229-WA0016.jpg", caption: "ini di fm rame'" },
-      { file: "IMG-20261229-WA0017.jpg", caption: "ini juga pas tabok" },
-      { file: "IMG-20261229-WA0018.jpg", caption: "itu pas uprak kokurikuler" },
-      { file: "IMG-20261229-WA0021.jpg", caption: "ini jadi bapak" },
-      { file: "IMG-20261229-WA0023.jpg", caption: "ini yang terakhir pas di bandung 🤍" }
+      "first time fotbar",
+      "lagi ngerjain project mis uci",
+      "pake tabok",
+      "hari Jum'at pulang sore berdua",
+      "ngegame hari rabu",
+      "ngegame hari senin",
+      "ini di fm ngerjain project",
+      "ini di fm rame'",
+      "ini juga pas tabok",
+      "itu pas uprak kokurikuler",
+      "ini jadi bapak",
+      "ini yang terakhir pas di bandung 🤍"
     ];
 
     const grid = document.getElementById("memories-grid");
 
-    memories.forEach((item, idx) => {
+    captions.forEach((caption, idx) => {
       const num = String(idx + 1).padStart(2, "0");
       const card = document.createElement("div");
       card.className = "memory-card";
 
       card.innerHTML = `
-        <label class="photo-slot has-photo" for="file-${num}">
-          <img id="img-${num}" src="${item.file}" alt="Foto kenangan ${num}" />
+        <label class="photo-slot" for="file-${num}">
+          <img id="img-${num}" alt="Foto kenangan ${num}" />
           <div class="placeholder-ui">
             <div class="heart">♡</div>
             <span>Foto kenangan ${num}</span>
           </div>
         </label>
-        <div class="memory-body">
-          <div class="memory-num">MEMORY ${num}</div>
-          <div class="memory-caption">${item.caption}</div>
+        <input class="photo-input" type="file" accept="image/*" id="file-${num}" />
+        <div class="memory-meta">
+          <label class="upload-hint" for="file-${num}">+ Pilih foto</label>
+          <span class="tag">Memory ${num}</span>
+          <div class="caption">${caption}</div>
         </div>
       `;
-      
+
+      const input = card.querySelector(`#file-${num}`);
+      const img = card.querySelector(`#img-${num}`);
+      const slot = card.querySelector(".photo-slot");
+
+      input.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          img.src = ev.target.result;
+          slot.classList.add("has-photo");
+        };
+        reader.readAsDataURL(file);
+      });
+
       grid.appendChild(card);
     });
   </script>
 </body>
 </html>
+index.html
+Info Umum
+JenisHTML
+Menampilkan index.html.
